@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U5 Hotel Services Professional Training</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans TC', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .fade-in { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .hidden { display: none; }
+        .glass-nav { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); border-top: 1px solid rgba(226, 232, 240, 0.8); }
+        .certificate-bg { background: linear-gradient(135deg, #0f172a 0%, #3730a3 100%); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 pb-28">
+
+    <!-- Header -->
+    <header class="bg-indigo-600 text-white p-5 shadow-lg sticky top-0 z-50 flex justify-between items-center">
+        <div>
+            <h1 class="font-black text-xl tracking-tighter uppercase">U5 Hotel Services</h1>
+            <p class="text-[10px] opacity-70 font-bold uppercase tracking-widest">Essential Services Training</p>
+        </div>
+        <button onclick="showPage('menu')" class="p-2 bg-white/10 hover:bg-white/20 rounded-xl transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </button>
+    </header>
+
+    <main class="max-w-md mx-auto p-4">
+        
+        <!-- 頁面：首頁選單 -->
+        <div id="page-menu" class="page space-y-6 fade-in">
+            <div class="bg-indigo-700 rounded-[2rem] p-8 shadow-2xl text-white relative overflow-hidden">
+                <div class="relative z-10">
+                    <h2 class="text-3xl font-black mb-1 italic">U5 Hotel Services</h2>
+                    <p class="opacity-80 text-sm font-medium">擴充版：4大單元 x 20題實戰</p>
+                </div>
+                <!-- 飯店服務鈴小圖示 -->
+                <div class="absolute -right-4 -bottom-4 opacity-10 rotate-12">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h20"/><path d="M5 18a7 7 0 0 1 14 0"/><path d="M12 11V7"/><path d="M9 7h6"/></svg>
+                </div>
+            </div>
+            
+            <div class="space-y-4">
+                <p class="text-[11px] font-black text-slate-400 uppercase tracking-[0.2em] px-1">Study Guide 深度學習模式</p>
+                <div class="grid grid-cols-1 gap-3" id="unit-grid">
+                    <!-- JS 動態生成單元卡片 -->
+                </div>
+
+                <div class="pt-6">
+                    <p class="text-[11px] font-black text-slate-400 uppercase tracking-[0.2em] px-1 mb-4">Final Test 20題總測驗</p>
+                    <button onclick="initQuiz()" class="flex items-center p-6 bg-slate-900 rounded-3xl shadow-xl hover:bg-black transition-all text-left w-full text-white group">
+                        <div class="bg-indigo-600 p-4 rounded-2xl mr-5 group-hover:scale-110 transition-transform shadow-lg shadow-indigo-500/30">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-white"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-black text-xl leading-tight">U5 綜合考驗</h3>
+                            <p class="text-xs opacity-50 mt-1 font-medium italic">10題單字填空 + 10題情境回應</p>
+                        </div>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="opacity-20"><path d="m9 18 6-6-6-6"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 頁面：詳細學習內容 -->
+        <div id="page-learn" class="page space-y-6 fade-in hidden">
+            <div class="flex items-center justify-between">
+                <button onclick="showPage('menu')" class="text-indigo-600 flex items-center text-xs font-black uppercase tracking-widest">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="mr-1"><path d="m15 18-6-6 6-6"/></svg> Back
+                </button>
+                <span id="unit-badge" class="text-[10px] font-black px-4 py-1.5 bg-indigo-100 text-indigo-700 rounded-full">UNIT 01</span>
+            </div>
+            
+            <div class="space-y-1">
+                <h2 id="unit-title" class="text-3xl font-black text-slate-800 tracking-tighter">Storage Space</h2>
+                <p id="unit-zh-title" class="text-slate-400 font-bold italic">置放區服務</p>
+            </div>
+            
+            <section class="space-y-4">
+                <h3 class="text-[11px] font-black text-slate-500 uppercase tracking-[0.2em] flex items-center bg-slate-100 w-fit px-3 py-1 rounded-md">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="mr-2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/></svg> Key Vocabulary (6)
+                </h3>
+                <div id="vocab-list" class="grid grid-cols-1 gap-3"></div>
+            </section>
+
+            <section class="space-y-4 pb-12">
+                <h3 class="text-[11px] font-black text-slate-500 uppercase tracking-[0.2em] flex items-center bg-slate-100 w-fit px-3 py-1 rounded-md">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="mr-2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Practical Dialogue (6)
+                </h3>
+                <div id="dialogue-list" class="space-y-4"></div>
+            </section>
+        </div>
+
+        <!-- 頁面：測驗準備（姓名輸入） -->
+        <div id="page-name-input" class="page fade-in hidden">
+            <div class="bg-white p-10 rounded-[2.5rem] shadow-2xl border border-slate-100 text-center space-y-8">
+                <div class="w-24 h-24 bg-slate-900 text-white rounded-[2rem] flex items-center justify-center mx-auto mb-4 rotate-3 shadow-xl">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </div>
+                <div class="space-y-2">
+                   <h2 class="text-3xl font-black text-slate-900 tracking-tight">U5 聽力測驗開始</h2>
+                   <p class="text-slate-400 text-sm font-medium leading-relaxed px-2">輸入姓名後系統會自動開啟計分與錄音播放。</p>
+                </div>
+                <div class="space-y-3 text-left">
+                  <label class="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-1">Student Full Name</label>
+                  <input id="input-username" type="text" placeholder="請輸入姓名..." class="w-full p-6 bg-slate-50 border-2 border-slate-100 focus:border-indigo-500 focus:bg-white rounded-2xl outline-none transition-all text-center font-black text-2xl text-indigo-600">
+                </div>
+                <div class="flex gap-4">
+                   <button onclick="showPage('menu')" class="w-1/3 py-5 text-slate-400 font-bold">取消</button>
+                   <button onclick="startQuiz()" class="w-2/3 py-5 bg-indigo-600 text-white rounded-2xl font-black shadow-xl shadow-indigo-100 active:scale-95 transition-all">進入測驗</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 頁面：測驗進行中 -->
+        <div id="page-quiz" class="page fade-in hidden">
+            <div class="flex items-center justify-between mb-6 px-1">
+              <span id="display-username" class="text-[11px] font-black text-slate-400 flex items-center uppercase tracking-widest bg-white px-3 py-1 rounded-full shadow-sm">
+                 <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="mr-1"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                 USER
+              </span>
+              <span id="quiz-progress" class="text-[11px] font-black px-4 py-1.5 bg-slate-900 text-white rounded-full shadow-lg">1 / 20</span>
+            </div>
+
+            <div class="bg-white p-10 rounded-[2.5rem] shadow-xl border border-slate-100 flex flex-col items-center text-center space-y-8">
+                <div class="space-y-2">
+                    <p id="quiz-part-label" class="text-[11px] font-black text-indigo-600 uppercase tracking-[0.3em]">Part 1: Cloze Test</p>
+                    <h3 id="quiz-instruction" class="text-slate-400 text-xs font-bold bg-slate-50 px-3 py-1 rounded-lg italic">聽語音，選出空格單字</h3>
+                </div>
+                
+                <button onclick="playCurrentAudio()" class="w-28 h-28 bg-indigo-600 text-white rounded-[2.5rem] flex items-center justify-center shadow-2xl shadow-indigo-200 animate-pulse active:scale-90 transition-all border-4 border-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                </button>
+
+                <div class="w-full space-y-6">
+                    <h2 id="quiz-display" class="text-2xl font-black text-slate-800 leading-tight">______</h2>
+                    <div class="flex items-start justify-center text-indigo-500 font-bold text-sm bg-indigo-50/80 p-5 rounded-2xl border border-indigo-100">
+                      <p id="quiz-translation" class="leading-relaxed">輔助中文內容</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="quiz-options" class="grid grid-cols-1 gap-3 mt-8">
+                <!-- 選項 -->
+            </div>
+        </div>
+
+        <!-- 頁面：結算證書 -->
+        <div id="page-result" class="page fade-in hidden">
+            <div class="bg-white rounded-[3rem] overflow-hidden shadow-2xl border border-slate-200">
+                <div class="certificate-bg p-12 text-center text-white relative">
+                  <div class="w-24 h-24 bg-indigo-500 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-2xl rotate-3 border-4 border-white/20">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="text-white"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  </div>
+                  <h2 class="text-4xl font-black mb-1 italic tracking-tighter uppercase">SCORE REPORT</h2>
+                  <p class="opacity-50 text-[11px] font-black uppercase tracking-[0.4em]">U5 Hotel Services Official</p>
+                </div>
+                
+                <div class="p-10 space-y-10 text-center bg-white">
+                  <div>
+                    <p class="text-slate-400 text-[11px] font-black uppercase tracking-[0.3em] mb-3">Student Name</p>
+                    <p id="result-name" class="text-4xl font-black text-slate-900 border-b-8 border-indigo-50 inline-block px-12 pb-2">Username</p>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-slate-50 p-8 rounded-[2rem] border border-slate-100">
+                      <p class="text-slate-400 text-[11px] font-black uppercase tracking-widest mb-2">Final Percentage</p>
+                      <p id="result-percent" class="text-5xl font-black text-indigo-600 tracking-tighter">100</p>
+                    </div>
+                    <div class="bg-slate-50 p-8 rounded-[2rem] border border-slate-100">
+                      <p class="text-slate-400 text-[11px] font-black uppercase tracking-widest mb-2">Correct Answers</p>
+                      <p class="text-5xl font-black text-slate-900 tracking-tighter"><span id="result-score">20</span><span class="text-xl text-slate-300 ml-1">/20</span></p>
+                    </div>
+                  </div>
+
+                  <div class="bg-indigo-600 p-8 rounded-[2.5rem] text-white shadow-xl shadow-indigo-100">
+                    <p id="result-comment" class="text-lg font-black italic leading-tight">Excellent! 你是 U5 飯店服務專家！</p>
+                  </div>
+
+                  <div class="pt-6 border-t border-slate-100 flex justify-between items-end">
+                    <div class="text-left">
+                       <p class="text-[10px] text-slate-400 font-black uppercase tracking-widest">Test Date</p>
+                       <p id="result-date" class="text-[10px] text-slate-400 font-bold">2023.01.01 12:00</p>
+                    </div>
+                    <p class="text-[11px] font-black italic text-slate-200">VERIFIED ID: #HSE_U5_X20</p>
+                  </div>
+                </div>
+
+                <div class="p-8 bg-slate-50 flex flex-col gap-4">
+                   <p class="text-center text-[11px] text-indigo-600 font-black animate-bounce flex items-center justify-center uppercase tracking-widest">
+                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="mr-2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                     請截圖此證書畫面繳交
+                   </p>
+                   <button onclick="showPage('menu')" class="w-full py-6 bg-slate-900 text-white rounded-3xl font-black shadow-2xl active:scale-95 transition-all text-sm uppercase tracking-widest">Return to Academy</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="fixed bottom-0 left-0 right-0 glass-nav flex justify-around p-4 z-50">
+        <button onclick="showPage('menu')" id="nav-menu" class="flex flex-col items-center px-6 py-2 rounded-2xl text-indigo-600 transition-all scale-110">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span class="text-[10px] mt-1 font-black uppercase tracking-tighter">Home</span>
+        </button>
+        <button onclick="showUnit(0)" id="nav-study" class="flex flex-col items-center px-6 py-2 rounded-2xl text-slate-400 transition-all">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M8 7h6"/><path d="M8 11h8"/></svg>
+            <span class="text-[10px] mt-1 font-black uppercase tracking-tighter">Study</span>
+        </button>
+        <button onclick="initQuiz()" id="nav-exam" class="flex flex-col items-center px-6 py-2 rounded-2xl text-slate-400 transition-all">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+            <span class="text-[10px] mt-1 font-black uppercase tracking-tighter">Exam</span>
+        </button>
+    </nav>
+
+    <script>
+        // 資料庫保持 6 單字 + 6 對話，並增加 icon 屬性
+        const units = [
+            {
+                id: 0,
+                title: "Storage Space",
+                zh: "置放區服務",
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="13" x="4" y="8" rx="2"/><path d="M9 8V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v4"/><path d="M8 13h8"/><path d="M8 17h8"/></svg>`,
+                vocab: [
+                    { word: "Check out", detail: "辦理退房" },
+                    { word: "Baggage", detail: "行李" },
+                    { word: "Storage space", detail: "置放區/儲藏空間" },
+                    { word: "Charged", detail: "被收費" },
+                    { word: "Not a penny", detail: "不用花一分錢" },
+                    { word: "Valuable", detail: "貴重物品" }
+                ],
+                dialogue: [
+                    { en: "Excuse me. I'm going to check out tomorrow morning.", zh: "不好意思，我明天早上要退房了。" },
+                    { en: "Can you keep my baggage until tomorrow evening?", zh: "可以幫我保管行李到傍晚嗎？" },
+                    { en: "That won't be a problem. We have a storage space here.", zh: "沒有問題，我們這裡有置放區。" },
+                    { en: "How much will I be charged for the baggage service?", zh: "這項行李服務我會被收多少錢呢？" },
+                    { en: "It won't cost you a penny for our guests.", zh: "這對住客來說不花您一分錢。" },
+                    { en: "Please make sure you don't leave any valuables inside.", zh: "請確保您沒有將貴重物品留在裡面。" }
+                ]
+            },
+            {
+                id: 1,
+                title: "Car Park",
+                zh: "停車場服務",
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>`,
+                vocab: [
+                    { word: "Park permit", detail: "停車許可證" },
+                    { word: "Parking ticket", detail: "停車票" },
+                    { word: "Hand over", detail: "交給/遞交" },
+                    { word: "Receptionist", detail: "櫃檯接待員" },
+                    { word: "Basement", detail: "地下室" },
+                    { word: "Validated", detail: "已驗證/使生效" }
+                ],
+                dialogue: [
+                    { en: "Excuse me, where can I park the car?", zh: "不好意思，哪裡可以停車呢？" },
+                    { en: "Do I need the park permit to use the lot?", zh: "我需要停車許可證才能使用停車場嗎？" },
+                    { en: "Just park your car first and get the parking ticket.", zh: "請您先停車並取得停車票券。" },
+                    { en: "Hand over the ticket to the receptionist on duty.", zh: "將票券交給執勤中的櫃檯人員。" },
+                    { en: "The staff will give you the parking permit.", zh: "工作人員會發給您停車許可證。" },
+                    { en: "Your ticket needs to be validated before you leave.", zh: "您的票券在離開前需要先經過驗證。" }
+                ]
+            },
+            {
+                id: 2,
+                title: "Concierge",
+                zh: "禮賓部服務",
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,
+                vocab: [
+                    { word: "Concierge", detail: "禮賓人員/服務中心" },
+                    { word: "Sightseeing", detail: "觀光" },
+                    { word: "Spectacular", detail: "壯觀的" },
+                    { word: "Recommend", detail: "推薦" },
+                    { word: "Book", detail: "預訂(票、位)" },
+                    { word: "Hospitality desk", detail: "服務櫃檯" }
+                ],
+                dialogue: [
+                    { en: "I need some sightseeing information for London.", zh: "我需要一些倫敦觀光的資訊。" },
+                    { en: "The concierge is next to the hospitality desk.", zh: "禮賓部人員就在服務櫃檯旁邊。" },
+                    { en: "His job is to tell guests about places to visit.", zh: "他的工作是告訴客人值得去參訪的地方。" },
+                    { en: "Buckingham Palace is spectacular this time of year.", zh: "這時節的白金漢宮非常壯觀。" },
+                    { en: "I'd like to book a theater ticket for this evening.", zh: "我想預訂今晚劇院的門票。" },
+                    { en: "Could you recommend a good local restaurant?", zh: "您能推薦一間優秀的在地餐廳嗎？" }
+                ]
+            },
+            {
+                id: 3,
+                title: "Business Center",
+                zh: "事務中心服務",
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3H6a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h12a2 2 0 0 0 2-2V11"/><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="m18 21-8-8 8-8"/></svg>`,
+                vocab: [
+                    { word: "Make a copy", detail: "影印" },
+                    { word: "Facilities", detail: "設施" },
+                    { word: "Copier", detail: "影印機" },
+                    { word: "Internet access", detail: "網路連接" },
+                    { word: "Scanner", detail: "掃描機" },
+                    { word: "Print out", detail: "印出來" }
+                ],
+                dialogue: [
+                    { en: "Where can I make a copy of these documents?", zh: "我可以在哪裡影印這些文件？" },
+                    { en: "You may make a copy at our business center.", zh: "您可以在我們的事務中心影印。" },
+                    { en: "What facilities are provided there?", zh: "那裡提供什麼樣的設施呢？" },
+                    { en: "It offers computers with high-speed Internet.", zh: "它提供有高速網路的電腦。" },
+                    { en: "We have printers, scanners, and a heavy-duty copier.", zh: "我們有印表機、掃描機和高效能影印機。" },
+                    { en: "Is the center open 24 hours for guests?", zh: "中心是針對客全天候 24 小時開放嗎？" }
+                ]
+            }
+        ];
+
+        // 20題測驗題庫
+        const quizData = [
+            { type: "cloze", audio: "I'm going to check out tomorrow morning.", display: "I'm going to _______ tomorrow morning.", zh: "我明天早上要辦理退房。", options: ["check in", "check out", "check up", "check for"], ans: 1 },
+            { type: "cloze", audio: "Can you keep my baggage until tomorrow evening?", display: "Can you keep my _______ until tomorrow evening?", zh: "可以幫我保管行李到明天傍晚嗎？", options: ["laundry", "garbage", "baggage", "package"], ans: 2 },
+            { type: "cloze", audio: "Do I need the park permit?", display: "Do I need the park _______?", zh: "我需要停車許可證嗎？", options: ["ticket", "permit", "space", "lot"], ans: 1 },
+            { type: "cloze", audio: "Hand over the ticket to the receptionist.", display: "Hand over the ticket to the _______.", zh: "將票券交給櫃檯接待人員。", options: ["manager", "waiter", "receptionist", "porter"], ans: 2 },
+            { type: "cloze", audio: "I need some sightseeing information.", display: "I need some _______ information.", zh: "我需要一些觀光資訊。", options: ["shopping", "sightseeing", "flight", "medical"], ans: 1 },
+            { type: "cloze", audio: "The concierge is next to the hospitality desk.", display: "The _______ is next to the hospitality desk.", zh: "服務中心人員就在旁邊。", options: ["chef", "pilot", "concierge", "guard"], ans: 2 },
+            { type: "cloze", audio: "Where can I make a copy?", display: "Where can I _______ a copy?", zh: "我在哪裡可以影印？", options: ["take", "make", "do", "buy"], ans: 1 },
+            { type: "cloze", audio: "It won't cost you a penny for our guests.", display: "It won't cost you a _______ for our guests.", zh: "這不會花您一分錢。", options: ["dollar", "penny", "money", "pound"], ans: 1 },
+            { type: "cloze", audio: "Buckingham Palace is spectacular.", display: "Buckingham Palace is _______.", zh: "白金漢宮非常壯觀。", options: ["spectacular", "small", "noisy", "dirty"], ans: 0 },
+            { type: "cloze", audio: "What facilities are provided at the business center?", display: "What _______ are provided at the business center?", zh: "事務中心提供什麼設施呢？", options: ["foods", "facilities", "games", "drinks"], ans: 1 },
+            { type: "response", audio: "Can you keep my baggage until tomorrow evening?", display: "聽語音選出最適合的回應", zh: "顧客問：可以幫我保管行李到明天傍晚嗎？", options: ["No, I don't like it.", "That won't be a problem.", "You are welcome.", "I am checking out."], ans: 1 },
+            { type: "response", audio: "Where can I park the car?", display: "聽語音選出最適合的回應", zh: "顧客問：哪裡可以停車呢？", options: ["Follow the direction to the car park.", "I don't have a car.", "The car is blue.", "Yes, please."], ans: 0 },
+            { type: "response", audio: "Do I need the park permit?", display: "聽語音選出最適合的回應", zh: "顧客問：我需要停車許可證嗎？", options: ["I need some water.", "Yes, the receptionist will give it to you.", "The park is beautiful.", "No, it's a copy."], ans: 1 },
+            { type: "response", audio: "How much will I be charged for the baggage service?", display: "聽語音選出最適合的回應", zh: "顧客問：行李服務要收多少錢？", options: ["It's 10 miles away.", "It won't cost you a penny.", "I'll check out now.", "The bag is heavy."], ans: 1 },
+            { type: "response", audio: "I'd like to get sightseeing information from you.", display: "聽語音選出最適合的回應", zh: "顧客問：我想跟您索取觀光資訊。", options: ["I am busy now.", "Certainly, it's my pleasure to help you.", "I don't like London.", "The ticket is expensive."], ans: 1 },
+            { type: "response", audio: "I'd like to book a theater ticket for this evening.", display: "聽語音選出最適合的回應", zh: "顧客問：我想訂今晚的劇院票。", options: ["The theater is closed.", "Hold on a second, please.", "I am watching a movie.", "You should go home."], ans: 1 },
+            { type: "response", audio: "Is the business center usually busy?", display: "聽語音選出最適合的回應", zh: "顧客問：事務中心通常很忙嗎？", options: ["Yes, I am busy.", "Actually, it's not very busy.", "It's next to the lobby.", "I like computers."], ans: 1 },
+            { type: "response", audio: "Where is the storage space?", display: "聽語音選出最適合的回應", zh: "顧客問：置放區在哪裡？", options: ["It's on the first floor near the lobby.", "It's for my baggage.", "I'll go there tomorrow.", "The space is big."], ans: 0 },
+            { type: "response", audio: "Good afternoon, sir. How may I help you?", display: "聽語音選出最適合的回應", zh: "員工問：下午好，有什麼能幫您的？", options: ["I'm fine, thank you.", "I'd like to check in, please.", "Good morning.", "You are helpful."], ans: 1 },
+            { type: "response", audio: "Your seats will be in the sixth row. The show starts at 7.", display: "聽語音選出最適合的回應", zh: "員工說：您的座位在第六排，表演七點開始。", options: ["Nice. I'll buy the tickets.", "I don't like row six.", "Where is the show?", "I am hungry."], ans: 0 }
+        ];
+
+        let currentUser = "";
+        let quizIdx = 0;
+        let score = 0;
+
+        function speak(text) {
+            window.speechSynthesis.cancel();
+            const msg = new SpeechSynthesisUtterance(text);
+            msg.lang = 'en-US';
+            msg.rate = 0.82;
+            window.speechSynthesis.speak(msg);
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`page-${pageId}`).classList.remove('hidden');
+            
+            document.querySelectorAll('nav button').forEach(btn => btn.className = 'flex flex-col items-center px-6 py-2 rounded-2xl text-slate-400 transition-all');
+            const activeNavId = pageId === 'menu' ? 'nav-menu' : (pageId === 'learn' ? 'nav-study' : 'nav-exam');
+            const activeBtn = document.getElementById(activeNavId);
+            if(activeBtn) activeBtn.className = 'flex flex-col items-center px-6 py-2 rounded-2xl text-indigo-600 transition-all scale-110';
+        }
+
+        function renderMenu() {
+            const grid = document.getElementById('unit-grid');
+            grid.innerHTML = units.map(u => `
+                <button onclick="showUnit(${u.id})" class="flex items-center p-5 bg-white rounded-3xl shadow-sm border border-slate-100 hover:border-indigo-300 transition-all text-left group">
+                    <div class="bg-slate-50 p-4 rounded-2xl text-indigo-600 mr-5 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                        ${u.icon}
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-black text-slate-800 text-lg leading-tight uppercase tracking-tighter">${u.title}</h3>
+                        <p class="text-xs text-slate-400 font-bold">${u.zh}</p>
+                    </div>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="opacity-10"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+            `).join('');
+        }
+
+        function showUnit(id) {
+            const u = units[id];
+            document.getElementById('unit-badge').innerText = `UNIT 0${id+1}`;
+            document.getElementById('unit-title').innerText = u.title;
+            document.getElementById('unit-zh-title').innerText = u.zh;
+            
+            document.getElementById('vocab-list').innerHTML = u.vocab.map(v => `
+                <div class="bg-white border border-slate-100 rounded-2xl p-5 flex justify-between items-center shadow-sm">
+                    <div><span class="font-black text-indigo-600 block text-xl tracking-tight">${v.word}</span><span class="text-slate-400 text-sm font-bold italic">${v.detail}</span></div>
+                    <button onclick="speak('${v.word}')" class="p-3 bg-slate-50 rounded-xl text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition-all shadow-inner"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+                </div>
+            `).join('');
+
+            document.getElementById('dialogue-list').innerHTML = u.dialogue.map(d => `
+                <div onclick="speak('${d.en.replace(/'/g, "\\'")}')" class="bg-white p-6 rounded-3xl shadow-sm border-l-8 border-indigo-500 hover:shadow-md cursor-pointer transition-all active:scale-[0.98]">
+                    <p class="text-slate-900 font-black mb-1 leading-tight text-lg">${d.en}</p>
+                    <p class="text-slate-400 text-xs font-bold italic">${d.zh}</p>
+                </div>
+            `).join('');
+            
+            showPage('learn');
+            window.scrollTo(0,0);
+        }
+
+        function initQuiz() {
+            quizIdx = 0;
+            score = 0;
+            document.getElementById('input-username').value = "";
+            showPage('name-input');
+        }
+
+        function startQuiz() {
+            currentUser = document.getElementById('input-username').value.trim();
+            if (!currentUser) return;
+            document.getElementById('display-username').innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="mr-1"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> ${currentUser}`;
+            showPage('quiz');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const q = quizData[quizIdx];
+            document.getElementById('quiz-progress').innerText = `${quizIdx + 1} / ${quizData.length}`;
+            document.getElementById('quiz-part-label').innerText = quizIdx < 10 ? "Part 1: Vocabulary Cloze" : "Part 2: Scenario Response";
+            document.getElementById('quiz-instruction').innerText = quizIdx < 10 ? "聽語音，選出空格最合適單字" : "聽語音內容，選出最得體的回應";
+            document.getElementById('quiz-display').innerText = q.display;
+            document.getElementById('quiz-translation').innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mr-2 mt-0.5 shrink-0 opacity-40"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> <span>${q.zh}</span>`;
+            
+            const optionsDiv = document.getElementById('quiz-options');
+            optionsDiv.innerHTML = q.options.map((opt, i) => `
+                <button onclick="handleAnswer(${i})" class="p-6 bg-white border-2 border-slate-100 hover:border-indigo-500 hover:bg-indigo-50/50 rounded-3xl text-left font-black transition-all flex items-center group shadow-sm active:scale-95">
+                    <span class="inline-block w-9 h-9 rounded-xl bg-slate-50 text-slate-400 text-center leading-9 mr-5 text-xs font-black group-hover:bg-indigo-600 group-hover:text-white transition-colors border border-slate-100">
+                        ${String.fromCharCode(65 + i)}
+                    </span>
+                    <span class="text-slate-700 text-lg tracking-tight">${opt}</span>
+                </button>
+            `).join('');
+
+            setTimeout(() => speak(q.audio), 600);
+        }
+
+        function playCurrentAudio() {
+            speak(quizData[quizIdx].audio);
+        }
+
+        function handleAnswer(i) {
+            if (i === quizData[quizIdx].ans) score++;
+            if (quizIdx < quizData.length - 1) {
+                quizIdx++;
+                loadQuestion();
+            } else {
+                showFinalResult();
+            }
+        }
+
+        function showFinalResult() {
+            document.getElementById('result-name').innerText = currentUser;
+            const percent = Math.round((score / quizData.length) * 100);
+            document.getElementById('result-percent').innerText = percent;
+            document.getElementById('result-score').innerText = score;
+            
+            const now = new Date();
+            document.getElementById('result-date').innerText = now.toLocaleString();
+            
+            let comment = "Keep practicing! 多聽幾次單元學習內容吧。";
+            if (percent === 100) comment = "Perfect Score! 你已經是 U5 飯店服務通了！";
+            else if (percent >= 85) comment = "Excellent! 聽力理解力非常出色。";
+            else if (percent >= 60) comment = "Good Job! 順利通過飯店實務考核。";
+            
+            document.getElementById('result-comment').innerText = comment;
+            showPage('result');
+            window.scrollTo(0,0);
+        }
+
+        window.onload = renderMenu;
+    </script>
+</body>
+</html>
